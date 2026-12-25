@@ -1,8 +1,13 @@
 # SPDX-FileCopyrightText: KDE Contributors
 # SPDX-License-Identifier: BSD-2-Clause
 
+
 add_library(KF6Runner SHARED)
 add_library(KF6::Runner ALIAS KF6Runner)
+
+target_compile_definitions(KF6Runner PRIVATE
+    KRUNNER_ENABLE_WAYLAND=$<BOOL:${KRUNNER_ENABLE_WAYLAND}>
+)
 
 qt_extract_metatypes(KF6Runner OUTPUT_FILES METATYPES_FILE)
 
@@ -10,6 +15,12 @@ qt_extract_metatypes(KF6Runner OUTPUT_FILES METATYPES_FILE)
 # might be replaced with proper Qt API once that exists
 get_filename_component(METATYPES_FILE_NAME ${METATYPES_FILE} NAME)
 target_sources(KF6Runner INTERFACE $<INSTALL_INTERFACE:${KDE_INSTALL_QTMETATYPESDIR}/${METATYPES_FILE_NAME}>)
+
+if(KRUNNER_ENABLE_WAYLAND)
+    target_compile_definitions(KF6Runner PRIVATE KRUNNER_ENABLE_WAYLAND=1)
+else()
+    target_compile_definitions(KF6Runner PRIVATE KRUNNER_ENABLE_WAYLAND=0)
+endif()
 
 set_target_properties(KF6Runner PROPERTIES
     VERSION     ${KRUNNER_VERSION}

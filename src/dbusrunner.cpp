@@ -17,7 +17,10 @@
 #include <QIcon>
 #include <set>
 
+#if KRUNNER_ENABLE_WAYLAND
 #include <KWaylandExtras>
+#endif
+
 #include <KWindowSystem>
 
 #include "dbusutils_p.h"
@@ -309,6 +312,7 @@ void DBusRunner::run(const KRunner::RunnerContext & /*context*/, const KRunner::
         }
     };
 
+#if KRUNNER_ENABLE_WAYLAND
     if (KWindowSystem::isPlatformWayland() && qGuiApp->focusWindow()) {
         m_waitingForXdgActivationToken = true;
         auto tokenFuture = KWaylandExtras::xdgActivationToken(qGuiApp->focusWindow(), {});
@@ -322,6 +326,9 @@ void DBusRunner::run(const KRunner::RunnerContext & /*context*/, const KRunner::
             run();
         });
     } else {
+#else
+    {
+#endif
         run();
     }
 }

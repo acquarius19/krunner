@@ -7,6 +7,8 @@ set(KF_VERSION "6.33.0") # handled by release scripts
 set(KF_DEP_VERSION "6.33.0") # handled by release scripts
 project(KRunner VERSION ${KF_VERSION})
 
+option(KRUNNER_ENABLE_WAYLAND "Enable Wayland/KWaylandExtras integration" OFF)
+
 # ECM setup
 include(FeatureSummary)
 find_package(ECM 6.33.0  NO_MODULE)
